@@ -1,9 +1,15 @@
 {
   "name": "mxmry",
   "private": true,
-  "workspaces": ["apps/mobile", "apps/web"],
+  "workspaces": [
+    "apps/mobile",
+    "apps/web"
+  ],
   "scripts": {
     "mobile": "npm run start --workspace=apps/mobile",
     "web": "npm run dev --workspace=apps/web"
+  },
+  "devDependencies": {
+    "supabase": "^3.8.0"
   }
 }
