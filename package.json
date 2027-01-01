@@ -1,0 +1,9 @@
+{
+  "name": "mxmry",
+  "private": true,
+  "workspaces": ["apps/mobile", "apps/web"],
+  "scripts": {
+    "mobile": "npm run start --workspace=apps/mobile",
+    "web": "npm run dev --workspace=apps/web"
+  }
+}
