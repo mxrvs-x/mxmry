@@ -373,6 +373,11 @@ button.tag {
   color: var(--accent);
 }
 
+.actions a:global(.primary-link),
+.editor > a:global(.primary-link) {
+  color: var(--accent-text);
+}
+
 .actions button {
   border: 1px solid var(--accent);
   font-family: inherit;

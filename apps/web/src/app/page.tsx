@@ -17,9 +17,12 @@ async function PrivateHome() {
       <p className="wordmark">mxmry</p>
       <h1 id="home-heading">Welcome home</h1>
       {account.email && <p className="account-email">Signed in as {account.email}</p>}
-      <nav className="home-actions" aria-label="Journal">
+      <nav className="home-actions" aria-label="Home navigation">
         <Link className="primary-link" href="/journal/new">Write entry</Link>
         <Link href="/journal">View drafts</Link>
+        <Link href="/poems">Poems</Link>
+        <Link href="/bucket-list">Bucket List</Link>
+        <Link href="/search">Search</Link>
       </nav>
       <SignOutForm />
     </section>

@@ -1,0 +1,97 @@
+.textarea,
+.verse {
+  font: 1.125rem/1.7 Georgia, serif;
+  tab-size: 4;
+}
+
+.listFilters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.25rem;
+}
+
+.listFilters nav {
+  margin-block: 0.25rem 1rem;
+}
+
+.poemList li {
+  display: grid;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  padding-block: 0.875rem;
+}
+
+.poemList li a {
+  padding: 0;
+}
+
+@media (min-width: 38rem) {
+  .poemList li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+.textarea,
+.detailInput {
+  width: 100%;
+  padding: 0.75rem 0.875rem;
+  resize: vertical;
+  border: 1px solid var(--input-border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.detailInput {
+  font: inherit;
+}
+
+.cover {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+}
+
+.coverImage {
+  display: block;
+  width: min(100%, 36rem);
+  height: auto;
+  max-height: 28rem;
+  object-fit: contain;
+  border-radius: 0.75rem;
+}
+
+.cover small,
+.cover p {
+  margin: 0;
+}
+
+.details {
+  margin-block: 1.5rem;
+}
+
+.details h2 {
+  font-size: 1.125rem;
+}
+
+.details dt {
+  font-weight: 600;
+}
+
+.details dd {
+  margin: 0 0 0.75rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.verse {
+  margin-block: 1.5rem 2rem;
+  white-space: break-spaces;
+  overflow-wrap: anywhere;
+}

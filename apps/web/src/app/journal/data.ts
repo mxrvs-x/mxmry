@@ -1,9 +1,9 @@
 import "server-only";
 
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { io } from "next/cache";
-import { redirect } from "next/navigation";
-import { createRequestSupabase, getSignedInAccount } from "@/lib/supabase";
+import { requireRequestSession } from "@/lib/supabase";
+
+export { getRequestSession as getJournalSession, requireRequestSession as requireJournalSession } from "@/lib/supabase";
 
 export const entrySummaryColumns = "id, journal_date, title, status, mood, tags, favorite, archived_at";
 export const entryColumns = `${entrySummaryColumns}, body, body_doc, revision, trashed_at, photo_purge_started_at` as const;
@@ -14,22 +14,8 @@ export function parseJournalPage(value: string | string[] | undefined) {
   return Number.isInteger(page) && page > 0 && page <= 1_000_000 ? page : 1;
 }
 
-export async function getJournalSession({ writable = false } = {}) {
-  // Partial prefetching must not run Supabase's time-sensitive session check.
-  await io();
-  const supabase = await createRequestSupabase({ writable });
-  const account = await getSignedInAccount(supabase);
-  return { supabase, account };
-}
-
-export async function requireJournalSession() {
-  const { supabase, account } = await getJournalSession();
-  if (!account) redirect("/login");
-  return { supabase, account };
-}
-
 export async function requireJournalClient() {
-  return (await requireJournalSession()).supabase;
+  return (await requireRequestSession()).supabase;
 }
 
 export async function journalEntryWasDeleted(supabase: SupabaseClient, id: string) {
