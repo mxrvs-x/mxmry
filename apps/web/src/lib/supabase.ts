@@ -1,8 +1,10 @@
 import "server-only";
 
 import { createServerClient, type CookieMethodsServer } from "@supabase/ssr";
+import { io } from "next/cache";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 
 export function createWebSupabase(cookieMethods: CookieMethodsServer) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -46,4 +48,18 @@ export async function getSignedInAccount(supabase: SupabaseClient) {
   }
 
   return { id: claims.sub, email: typeof claims.email === "string" ? claims.email : null };
+}
+
+export async function getRequestSession({ writable = false } = {}) {
+  // Session validation checks token expiry against the current time.
+  await io();
+  const supabase = await createRequestSupabase({ writable });
+  const account = await getSignedInAccount(supabase);
+  return { supabase, account };
+}
+
+export async function requireRequestSession() {
+  const { supabase, account } = await getRequestSession();
+  if (!account) redirect("/login");
+  return { supabase, account };
 }
