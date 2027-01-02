@@ -1,0 +1,486 @@
+.shell {
+  width: min(100% - 2.5rem, 46rem);
+  margin-inline: auto;
+  padding-block: 1rem 3rem;
+}
+
+.header,
+.heading,
+.filters,
+.entryMeta,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.header {
+  justify-content: space-between;
+  padding: 0.5rem 0 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.header a {
+  margin: 0;
+  color: var(--accent);
+}
+
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.heading {
+  justify-content: space-between;
+  margin-block: 2rem 1.25rem;
+}
+
+.heading h1 {
+  margin: 0;
+  font: 400 clamp(2rem, 7vw, 2.75rem)/1.15 Georgia, serif;
+}
+
+.filters {
+  gap: 0.5rem;
+  margin-block: 1rem;
+}
+
+.filters a,
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.filters a[aria-current="page"] {
+  border-color: var(--accent);
+}
+
+.entryMeta {
+  color: var(--muted);
+}
+
+.entryBody {
+  margin-block: 1.5rem;
+}
+
+.prose {
+  font: 1.125rem/1.65 Georgia, serif;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.prose :is(p, h2, h3, blockquote, ul, ol) {
+  margin-block: 0.65em;
+}
+
+.prose h2 {
+  font-size: 1.5em;
+  line-height: 1.2;
+}
+
+.prose h3 {
+  font-size: 1.2em;
+  line-height: 1.3;
+}
+
+.prose :is(ul, ol) {
+  padding-inline-start: 1.5em;
+}
+
+.prose li > p {
+  margin-block: 0.15em;
+}
+
+.prose blockquote {
+  margin-inline: 0;
+  padding-inline-start: 0.85em;
+  border-inline-start: 3px solid var(--input-border);
+  color: var(--muted);
+}
+
+.prose > :first-child,
+.writingArea > :first-child {
+  margin-top: 0;
+}
+
+.prose > :last-child,
+.writingArea > :last-child {
+  margin-bottom: 0;
+}
+
+.recoveryList {
+  margin-block: 1rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+
+.recoveryList h2 {
+  margin: 0;
+  font: 400 1.25rem/1.25 Georgia, serif;
+}
+
+.recoveryList ul {
+  margin-bottom: 0;
+}
+
+.backLink {
+  color: var(--accent);
+}
+
+.dangerLink {
+  color: var(--error);
+}
+
+.confirmation {
+  display: flex;
+  align-items: baseline;
+  gap: 0.625rem;
+}
+
+.confirmation input {
+  accent-color: var(--error);
+}
+
+.actions .dangerButton {
+  min-height: 2.75rem;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid var(--error);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--error);
+  font-weight: 600;
+}
+
+.entryLinks {
+  margin-top: 1rem;
+}
+
+.entries {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.entries li {
+  border-bottom: 1px solid var(--border);
+}
+
+.entries a {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem 0;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.entries a:hover strong {
+  text-decoration: underline;
+}
+
+.entries time,
+.actions p {
+  color: var(--muted);
+}
+
+.editor {
+  display: grid;
+  gap: 1rem;
+}
+
+.fields {
+  display: grid;
+  min-inline-size: 0;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.fields input:not([type="checkbox"]),
+.fields select {
+  width: 100%;
+  border: 1px solid var(--input-border);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 400;
+  padding: 0.625rem 0.875rem;
+}
+
+.fields input[type="date"] {
+  width: min(100%, 14rem);
+}
+
+.entryDetails,
+.searchFilters {
+  display: grid;
+  min-width: 0;
+  gap: 1rem;
+}
+
+@media (min-width: 40rem) {
+  .entryDetails {
+    grid-template-columns: minmax(9rem, 1fr) minmax(0, 2fr);
+    align-items: start;
+  }
+
+  .searchFilters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.tagInput,
+.entryLabels,
+.tagList {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.375rem 0.5rem;
+}
+
+.tagInput input {
+  flex: 1 1 7rem;
+  min-width: 0;
+}
+
+.tagList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tag,
+.moodLabel,
+.favoriteLabel {
+  overflow-wrap: anywhere;
+  font-size: 0.8125rem;
+}
+
+.tag {
+  background: var(--surface);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  max-width: 100%;
+}
+
+button.tag {
+  cursor: pointer;
+}
+
+.moodLabel,
+.favoriteLabel {
+  color: var(--muted);
+}
+
+.searchResults {
+  margin-top: 2rem;
+}
+
+.searchResults h2 {
+  margin-bottom: 0;
+  font: 400 1.5rem/1.25 Georgia, serif;
+}
+
+.richEditor {
+  min-width: 0;
+  border: 1px solid var(--input-border);
+  border-radius: 0.65rem;
+  background: var(--surface);
+}
+
+.formatting {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.45rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.formatting button {
+  min-height: 2.25rem;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 0.35rem;
+  background: transparent;
+  color: var(--accent);
+  font: 600 0.875rem/1.3 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.formatting button[aria-pressed="true"],
+.formatting button:not(:disabled):hover {
+  border-color: var(--border);
+  background: var(--background);
+}
+
+.formatting button[aria-pressed="true"] {
+  border-color: var(--accent);
+}
+
+.formatting button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.writingArea {
+  min-height: 16rem;
+  padding: 0.75rem 0.875rem;
+  margin: 0;
+  border-radius: 0 0 0.6rem 0.6rem;
+}
+
+.writingArea:focus-visible {
+  outline-offset: -2px;
+}
+
+.writingCount {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.actions p {
+  margin: 0;
+}
+
+.actions a,
+.editor > a {
+  color: var(--accent);
+}
+
+.actions button {
+  border: 1px solid var(--accent);
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.actions button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.photos {
+  display: grid;
+  gap: 0.75rem;
+  margin-block: 1.25rem;
+}
+
+.photos h2,
+.photos p {
+  margin: 0;
+}
+
+.photos h2 {
+  font-size: 1.125rem;
+}
+
+.photoPicker {
+  display: grid;
+  gap: 0.4rem;
+  justify-items: start;
+}
+
+.photoPicker input {
+  max-width: 100%;
+  color: inherit;
+  font: inherit;
+}
+
+.photoPicker small {
+  color: var(--muted);
+}
+
+.photoGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  gap: 0.875rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.photoGrid li {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  align-content: start;
+}
+
+.photoGrid a {
+  display: block;
+  width: 100%;
+}
+
+.photoGrid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: var(--surface);
+}
+
+.fileList {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.fileList li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.fileList a {
+  color: var(--accent);
+}
+
+.fileName {
+  overflow-wrap: anywhere;
+}
+
+.pdfPreview {
+  flex-basis: 100%;
+}
+
+iframe.pdfPreview {
+  display: block;
+  width: 100%;
+  min-height: 24rem;
+  height: 70vh;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: var(--surface);
+}
